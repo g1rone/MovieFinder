@@ -30,14 +30,12 @@ _LEMMATIZER = WordNetLemmatizer()
 
 
 def normalize_text(text: str) -> str:
-    """Canonicalize search text while keeping its original words and numbers."""
     text = unicodedata.normalize("NFKC", unescape(text))
     text = _HTML_TAG.sub(" ", text).translate(_APOSTROPHES).casefold()
     return " ".join(text.split())
 
 
 def tokenize_words(text: str) -> list[str]:
-    """Split on punctuation and handle English negations and possessives."""
     tokens = []
     for word in _WORD.findall(normalize_text(text)):
         if word in _NEGATIVE_FORMS:
@@ -66,8 +64,6 @@ def _lemma(word: str, previous: str) -> str:
         return noun
     if verb and (previous in _VERB_CUES or word.endswith(("ed", "ing"))):
         return verb
-
-    # Prefer a shared dictionary form. Keep genuinely ambiguous terms intact.
     candidates = {form for form in (noun, verb, adjective, adverb) if form}
     return candidates.pop() if len(candidates) == 1 else word
 
@@ -78,7 +74,6 @@ def _english_stop_words() -> frozenset[str]:
 
 
 def lemmatize_words(words: list[str]) -> list[str]:
-    """Lemmatize content words with the original preceding word as context."""
     excluded = _english_stop_words()
     previous_words = ["", *words]
     return [
@@ -88,7 +83,6 @@ def lemmatize_words(words: list[str]) -> list[str]:
 
 
 def tokenize(text: str) -> list[str]:
-    """Return BM25 terms. Use the same function for documents and queries."""
     lemmas = lemmatize_words(tokenize_words(text))
     excluded = _english_stop_words()
     return [lemma for lemma in lemmas if lemma not in excluded]
