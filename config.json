@@ -1,0 +1,18 @@
+{
+  "dataset": "sample",
+  "split": "dev1",
+  "k": 10,
+  "repeats": 3,
+  "max_queries": null,
+  "index": {
+    "nlist": [16, 32, 64],
+    "nprobe": [1, 4, 8, 16, 32, 64],
+    "seed": 42,
+    "train_size": 50000,
+    "batch_size": 8192
+  },
+  "pca": {
+    "dimensions": [null, 128, 64],
+    "train_size": 50000
+  }
+}
