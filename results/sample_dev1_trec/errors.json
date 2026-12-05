@@ -1,0 +1,307 @@
+[
+  {
+    "query_id": "1068",
+    "query": "1970s movie I watched on TV .\n I was a kid when I saw this on TV in the 70s so my memory of it is sketchy.  It scared the crap out of me.  It had something to do with the mystery of the Bermuda Triangle.  There are people on a boat where one by one they die after they rescue someone from the ocean.  I think that rescued person is a evil entity that ends up taking over the body of each dead person like a meat suit to continue killing people.  There’s a scene where a dead person seems to be levitating in the air, but as the camera pans, you can see that the body is actually speared by a swordfish that is mounted on the wall of the boat.  Some how they are able to call the Coast Guard and get rescued.  Except the bad person (who made it onto the helicopter) managed to cause the chopper to go down killing everyone.  You see the dead bodies floating in the water … camera zooms to one of the dead Guardsman with his face in the water.  But then he lifts his head and gives a evil grin showing he’s alive.  So basically the evil that has been haunting the Bermuda Triangle continues on in the one entity that moves from one dead body to another.  ",
+    "ndcg": 0.0,
+    "delta": -1.0,
+    "relevant_ids": [
+      "87895"
+    ],
+    "relevant_titles": [
+      "Satan's Triangle"
+    ],
+    "bm25_ids": [
+      "87895",
+      "86242",
+      "24939",
+      "39152",
+      "346964",
+      "28893",
+      "18442",
+      "58899",
+      "108743",
+      "74505"
+    ],
+    "bm25_titles": [
+      "Satan's Triangle",
+      "The Bermuda Depths",
+      "Return of the Living Dead: Rave to the Grave",
+      "Park Evil",
+      "Screen",
+      "Galaxy of Terror",
+      "Decoys",
+      "Demon Wind",
+      "Terror at Red Wolf Inn",
+      "Lovely Molly"
+    ],
+    "final_ids": [
+      "346964",
+      "13793",
+      "4247",
+      "1630756",
+      "43552",
+      "34742",
+      "87867",
+      "37017",
+      "9638",
+      "1251735"
+    ],
+    "final_titles": [
+      "Screen",
+      "Flashbacks of a Fool",
+      "Scary Movie",
+      "There is Something in the TV",
+      "Vanishing on 7th Street",
+      "Rock 'n' Roll High School Forever",
+      "Terror Tract",
+      "Deadly Invasion: The Killer Bee Nightmare",
+      "Phantasm",
+      "Brats Get Blackmaled"
+    ],
+    "manual_analysis": ""
+  },
+  {
+    "query_id": "153",
+    "query": "Pretty sure this wasn’t a dream… .\n Hear me out on this one, but I am pretty sure this was a real movie: Martial arts movie where the human is fighting aliens. Obviously not a fair fight, so there was a way that they adjusted their strengths so even the whole thing. I think there were big puppets for some of the aliens. I had to have seen this movie in the mid-90s, if in fact it is real.",
+    "ndcg": 0.0,
+    "delta": -1.0,
+    "relevant_ids": [
+      "44796"
+    ],
+    "relevant_titles": [
+      "Arena"
+    ],
+    "bm25_ids": [
+      "44796",
+      "202451",
+      "70320",
+      "1599263",
+      "10109",
+      "164719",
+      "1035479",
+      "1045695",
+      "515864",
+      "4526"
+    ],
+    "bm25_titles": [
+      "Arena",
+      "Enter the Blood Ring",
+      "Dream 7",
+      "The Dazzling Miss Davison",
+      "The White Dragon",
+      "UFC on Fuel TV 7: Barao vs. McDonald",
+      "Morning Wood 3",
+      "Jungle Fight 112",
+      "Forbidden Cinema: Volume 16 - Ultra-Rare Smokers",
+      "Death Is Nimble, Death Is Quick"
+    ],
+    "final_ids": [
+      "1470001",
+      "637159",
+      "811510",
+      "1565119",
+      "128881",
+      "1634450",
+      "779603",
+      "70320",
+      "486607",
+      "1506561"
+    ],
+    "final_titles": [
+      "Last Day Dream",
+      "The Helsinki Axe Murders",
+      "Manolito's Dream",
+      "I Dream a Dream That Dreams Back at Me",
+      "Crayon Shin-chan: The Legend Called Buri Buri 3 Minutes Charge",
+      "Ritual",
+      "Kelly",
+      "Dream 7",
+      "Jade Princess",
+      "Heavenly Dream"
+    ],
+    "manual_analysis": ""
+  },
+  {
+    "query_id": "423",
+    "query": "What’s this movie!!!!!!!! .\n I believe the horror movie is from the 1970s I could be wrong could be 80s, I remember this man in the movie he is black, he was fat and wore a red sweater and a fez. He worked in a butcher shop, and when he would kill people he would store them in a meat locker. I don’t think he spoke much either in the movie.  I also remember him putting some man’s hand into a radiator fan but that’s all I can remember… anybody have any ideas what movie it is.",
+    "ndcg": 0.0,
+    "delta": -1.0,
+    "relevant_ids": [
+      "65146"
+    ],
+    "relevant_titles": [
+      "Big Meat Eater"
+    ],
+    "bm25_ids": [
+      "65146",
+      "9828",
+      "346964",
+      "1795092",
+      "220471",
+      "939420",
+      "110671",
+      "1659733",
+      "241458",
+      "1630756"
+    ],
+    "bm25_titles": [
+      "Big Meat Eater",
+      "Unknown",
+      "Screen",
+      "Don't Look Into The Woods",
+      "The Devil's Hand",
+      "Fire",
+      "No Down Payment",
+      "Shrek's Costume",
+      "Guns in the Dark",
+      "There is Something in the TV"
+    ],
+    "final_ids": [
+      "1218987",
+      "5060",
+      "1525857",
+      "1102640",
+      "1388447",
+      "280402",
+      "575466",
+      "728872",
+      "1097983",
+      "548307"
+    ],
+    "final_titles": [
+      "Actual Record! Real Horror Posted Video: Special 2",
+      "Carry On Screaming",
+      "Horror Inc.",
+      "The Sensational Shocking Wonderful Wacky 70's",
+      "Above",
+      "Freaky Night",
+      "The Hidebehind",
+      "U Is for Unearthed",
+      "Cheap Thrills: Those Drive-in Horror Flicks",
+      "Tales of the Unliving and the Undead"
+    ],
+    "manual_analysis": ""
+  },
+  {
+    "query_id": "531",
+    "query": "I need help .\n Alright so I saw this movie sometime in the early 2000s it was in English and it was on tv but I know it was a movie. It was about a woman who at a young age lost her mother and almost died at the funeral but a ghost saved her and from that day on the ghost protected her, then one day once she was an adult she was at a party in an abandoned house I believe and she died at first her spirit is helping her avoid the demons hiding in the darkness after her soul, it was soon reviled that her guardian spirit is actually a demon as well and her mothers spirit is trying to help from what is presumably heaven and the woman has to get to I believe the kitchen and escape through some kind of ventilation shaft or something. Admittedly I was rather young when I saw this and could be mixing up or changing some details unknowingly so if you know a movie that sounds even remotely similar please let me know.",
+    "ndcg": 0.0,
+    "delta": -1.0,
+    "relevant_ids": [
+      "55660"
+    ],
+    "relevant_titles": [
+      "Left In Darkness"
+    ],
+    "bm25_ids": [
+      "55660",
+      "33794",
+      "25518",
+      "363264",
+      "79707",
+      "43552",
+      "566039",
+      "276855",
+      "14254",
+      "50288"
+    ],
+    "bm25_titles": [
+      "Left In Darkness",
+      "Arang",
+      "La Belle Verte",
+      "Mary Loss of Soul",
+      "Children Who Chase Lost Voices",
+      "Vanishing on 7th Street",
+      "Christmas with a Prince",
+      "Teen Devian",
+      "The Uninvited",
+      "House of Bones"
+    ],
+    "final_ids": [
+      "944752",
+      "1387690",
+      "14254",
+      "1630756",
+      "1015749",
+      "23629",
+      "676537",
+      "130902",
+      "1565711",
+      "28532"
+    ],
+    "final_titles": [
+      "The Wishing Well",
+      "Help",
+      "The Uninvited",
+      "There is Something in the TV",
+      "In the Best Interest of the Child",
+      "Sucker Punch",
+      "Silence",
+      "Prologue",
+      "Trapped",
+      "Castle of Blood"
+    ],
+    "manual_analysis": ""
+  },
+  {
+    "query_id": "644",
+    "query": "Kids fighting a war .\n Ok it was a movie in late 90’s early 00’s all the adults are dead from the war and all’s that is left are the kids. Some of the kids use their minds as weapons. It had very cheap graphics. I thought the title was 99 year war but upon searching, that is wrong.",
+    "ndcg": 0.0,
+    "delta": -1.0,
+    "relevant_ids": [
+      "110977"
+    ],
+    "relevant_titles": [
+      "For the Cause"
+    ],
+    "bm25_ids": [
+      "110977",
+      "7451",
+      "180886",
+      "1600210",
+      "106568",
+      "11827",
+      "23855",
+      "113836",
+      "12477",
+      "110703"
+    ],
+    "bm25_titles": [
+      "For the Cause",
+      "xXx",
+      "Phantom Town",
+      "Floater",
+      "War Of The God Monsters",
+      "Heavy Metal",
+      "The First $20 Million Is Always the Hardest",
+      "Talibanistan",
+      "Grave of the Fireflies",
+      "Cool It, Carol!"
+    ],
+    "final_ids": [
+      "944752",
+      "689391",
+      "2274",
+      "1366610",
+      "1749590",
+      "12477",
+      "311999",
+      "1491663",
+      "1162027",
+      "127521"
+    ],
+    "final_titles": [
+      "The Wishing Well",
+      "The Charm of Violence",
+      "The Seeker: The Dark Is Rising",
+      "Muhō Ichidai",
+      "the rich And the poor",
+      "Grave of the Fireflies",
+      "In the Line of Duty: Street War",
+      "East of Eaton",
+      "Girls Gone Wild: Beach Babes",
+      "6 Bullets"
+    ],
+    "manual_analysis": ""
+  }
+]

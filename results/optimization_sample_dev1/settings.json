@@ -1,0 +1,2115 @@
+{
+  "dataset": "sample",
+  "split": "dev1",
+  "seed": 20260605,
+  "query_count": 129,
+  "document_count": 3000,
+  "best": {
+    "method": "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=10 w=0.25",
+    "stage": "cross",
+    "nDCG@10": 0.48685603114521214,
+    "MRR@10": 0.44075612157007515,
+    "Hit@10": 0.6356589147286822,
+    "MAP@100": 0.4485825958496503,
+    "Recall@100": 0.813953488372093
+  },
+  "best_settings": {
+    "type": "rerank",
+    "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+    "cross_model": "BAAI/bge-reranker-base",
+    "depth": 10,
+    "ce_weight": 0.25,
+    "c": 60
+  },
+  "best_single_vector_encoder": "bge",
+  "best_hybrid": {
+    "method": "RRF bge_chunks w=0.5 c=30 depth=100",
+    "stage": "rrf",
+    "nDCG@10": 0.4808172240032018,
+    "MRR@10": 0.4329426602682418,
+    "Hit@10": 0.6356589147286822,
+    "MAP@100": 0.440769134547817,
+    "Recall@100": 0.813953488372093
+  },
+  "settings": {
+    "BM25": {
+      "type": "bm25"
+    },
+    "Dense minilm": {
+      "type": "dense",
+      "encoder": "minilm",
+      "model": {
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "query_prefix": "",
+        "doc_prefix": ""
+      },
+      "chunking": false,
+      "index": "flat"
+    },
+    "Dense e5": {
+      "type": "dense",
+      "encoder": "e5",
+      "model": {
+        "model": "intfloat/e5-base-v2",
+        "query_prefix": "query: ",
+        "doc_prefix": "passage: "
+      },
+      "chunking": false,
+      "index": "flat"
+    },
+    "Dense bge": {
+      "type": "dense",
+      "encoder": "bge",
+      "model": {
+        "model": "BAAI/bge-base-en-v1.5",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "doc_prefix": ""
+      },
+      "chunking": false,
+      "index": "flat"
+    },
+    "Dense bge_chunks": {
+      "type": "dense",
+      "encoder": "bge",
+      "model": {
+        "model": "BAAI/bge-base-en-v1.5",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "doc_prefix": ""
+      },
+      "chunking": true,
+      "overlap_tokens": 64,
+      "aggregation": "max",
+      "index": "flat"
+    },
+    "RRF minilm w=0.25 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF minilm w=0.5 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF minilm w=0.75 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF minilm w=0.9 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF minilm w=0.95 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF e5 w=0.25 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF e5 w=0.5 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF e5 w=0.75 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF e5 w=0.9 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF e5 w=0.95 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge w=0.25 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge w=0.5 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge w=0.75 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge w=0.9 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge w=0.95 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.25 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.5 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.75 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.9 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.95 c=10 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 20
+    },
+    "RRF minilm w=0.25 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF minilm w=0.5 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF minilm w=0.75 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF minilm w=0.9 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF minilm w=0.95 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF e5 w=0.25 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF e5 w=0.5 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF e5 w=0.75 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF e5 w=0.9 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF e5 w=0.95 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge w=0.25 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge w=0.5 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge w=0.75 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge w=0.9 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge w=0.95 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.25 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.5 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.75 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.9 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.95 c=10 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 50
+    },
+    "RRF minilm w=0.25 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF minilm w=0.5 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF minilm w=0.75 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF minilm w=0.9 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF minilm w=0.95 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF e5 w=0.25 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF e5 w=0.5 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF e5 w=0.75 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF e5 w=0.9 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF e5 w=0.95 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge w=0.25 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge w=0.5 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge w=0.75 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge w=0.9 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge w=0.95 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.25 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.5 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.75 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.9 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.95 c=10 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 10,
+      "depth": 100
+    },
+    "RRF minilm w=0.25 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF minilm w=0.5 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF minilm w=0.75 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF minilm w=0.9 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF minilm w=0.95 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF e5 w=0.25 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF e5 w=0.5 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF e5 w=0.75 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF e5 w=0.9 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF e5 w=0.95 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge w=0.25 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge w=0.5 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge w=0.75 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge w=0.9 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge w=0.95 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.25 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.75 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.9 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.95 c=30 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 20
+    },
+    "RRF minilm w=0.25 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF minilm w=0.5 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF minilm w=0.75 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF minilm w=0.9 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF minilm w=0.95 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF e5 w=0.25 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF e5 w=0.5 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF e5 w=0.75 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF e5 w=0.9 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF e5 w=0.95 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge w=0.25 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge w=0.5 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge w=0.75 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge w=0.9 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge w=0.95 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.25 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.75 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.9 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.95 c=30 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 50
+    },
+    "RRF minilm w=0.25 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF minilm w=0.5 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF minilm w=0.75 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF minilm w=0.9 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF minilm w=0.95 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF e5 w=0.25 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF e5 w=0.5 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF e5 w=0.75 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF e5 w=0.9 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF e5 w=0.95 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge w=0.25 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge w=0.5 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge w=0.75 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge w=0.9 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge w=0.95 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.25 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.75 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.9 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.95 c=30 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 30,
+      "depth": 100
+    },
+    "RRF minilm w=0.25 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF minilm w=0.5 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF minilm w=0.75 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF minilm w=0.9 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF minilm w=0.95 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF e5 w=0.25 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF e5 w=0.5 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF e5 w=0.75 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF e5 w=0.9 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF e5 w=0.95 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge w=0.25 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge w=0.5 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge w=0.75 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge w=0.9 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge w=0.95 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.25 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.5 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.75 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.9 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF bge_chunks w=0.95 c=60 depth=20": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 20
+    },
+    "RRF minilm w=0.25 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF minilm w=0.5 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF minilm w=0.75 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF minilm w=0.9 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF minilm w=0.95 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF e5 w=0.25 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF e5 w=0.5 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF e5 w=0.75 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF e5 w=0.9 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF e5 w=0.95 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge w=0.25 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge w=0.5 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge w=0.75 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge w=0.9 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge w=0.95 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.25 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.5 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.75 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.9 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF bge_chunks w=0.95 c=60 depth=50": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 50
+    },
+    "RRF minilm w=0.25 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF minilm w=0.5 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF minilm w=0.75 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF minilm w=0.9 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF minilm w=0.95 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense minilm",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF e5 w=0.25 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF e5 w=0.5 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF e5 w=0.75 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF e5 w=0.9 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF e5 w=0.95 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense e5",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge w=0.25 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge w=0.5 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge w=0.75 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge w=0.9 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge w=0.95 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.25 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.25,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.5 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.5,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.75 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.75,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.9 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.9,
+      "c": 60,
+      "depth": 100
+    },
+    "RRF bge_chunks w=0.95 c=60 depth=100": {
+      "type": "hybrid",
+      "dense_method": "Dense bge_chunks",
+      "bm25_weight": 0.95,
+      "c": 60,
+      "depth": 100
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=10 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 10,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=20 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 20,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=50 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 50,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + cross-encoder/ms-marco-MiniLM-L-6-v2 depth=100 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "depth": 100,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=10 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=10 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=10 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=10 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=20 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=20 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=20 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=20 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=50 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=50 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=50 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=50 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=100 w=0.25": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=100 w=0.5": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=100 w=0.75": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "BM25 + BAAI/bge-reranker-base depth=100 w=1.0": {
+      "type": "rerank",
+      "source": "BM25",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=10 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=10 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=10 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=10 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=20 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=20 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=20 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=20 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=50 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=50 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=50 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=50 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=100 w=0.25": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=100 w=0.5": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=100 w=0.75": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "RRF bge_chunks w=0.5 c=30 depth=100 + BAAI/bge-reranker-base depth=100 w=1.0": {
+      "type": "rerank",
+      "source": "RRF bge_chunks w=0.5 c=30 depth=100",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=10 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=10 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=10 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=10 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 10,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=20 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=20 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=20 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=20 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 20,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=50 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=50 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=50 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=50 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 50,
+      "ce_weight": 1.0,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=100 w=0.25": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.25,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=100 w=0.5": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.5,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=100 w=0.75": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 0.75,
+      "c": 60
+    },
+    "Dense bge + BAAI/bge-reranker-base depth=100 w=1.0": {
+      "type": "rerank",
+      "source": "Dense bge",
+      "cross_model": "BAAI/bge-reranker-base",
+      "depth": 100,
+      "ce_weight": 1.0,
+      "c": 60
+    }
+  },
+  "ann_encoder": "bge",
+  "chunk_overlap": 64
+}

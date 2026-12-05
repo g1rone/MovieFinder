@@ -1,0 +1,17 @@
+{
+  "dataset": "sample",
+  "split": "dev1",
+  "evaluation": "trec",
+  "seed": 20260605,
+  "depth": 100,
+  "top_k": 10,
+  "nlist": 64,
+  "nprobe": 8,
+  "pca_dim": 128,
+  "rrf_c": 60,
+  "bi_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "cross_encoder": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "device": "cuda",
+  "torch_version": "2.11.0+cu128",
+  "query_count": 129
+}

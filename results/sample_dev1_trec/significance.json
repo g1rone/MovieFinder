@@ -1,0 +1,6 @@
+{
+  "test": "paired two-sided Wilcoxon",
+  "queries": 129,
+  "mean_ndcg_delta": -0.09289649741383472,
+  "p_value": 0.015309011231609923
+}

@@ -1,0 +1,104 @@
+{
+  "split": "dev1",
+  "qwen_full": false,
+  "qwen_model": "Qwen/Qwen3-Embedding-0.6B",
+  "qwen_prefix": "Instruct: Retrieve a movie whose plot, characters or other details match the user's recollection.\nQuery: ",
+  "best_fusion": {
+    "config": "qwen boost",
+    "c": 30,
+    "depth": 500,
+    "nDCG@10": 0.13304392743739105,
+    "MRR@10": 0.10249169435215943,
+    "Hit@10": 0.23255813953488372,
+    "Recall@200": 0.4806201550387597,
+    "Hit@200": 0.4806201550387597
+  },
+  "best_pool": {
+    "config": "wiki boost",
+    "c": 30,
+    "depth": 1000,
+    "nDCG@10": 0.119982616687033,
+    "MRR@10": 0.09727451704195889,
+    "Hit@10": 0.1937984496124031,
+    "Recall@200": 0.5038759689922481,
+    "Hit@200": 0.5038759689922481
+  },
+  "best_ce": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "pool": "hybrid",
+    "depth": 200,
+    "weight": 0.5,
+    "nDCG@10": 0.15703145716134032,
+    "MRR@10": 0.1222314507198228,
+    "Hit@10": 0.2713178294573643,
+    "Recall@200": 0.4806201550387597,
+    "Hit@200": 0.4806201550387597
+  },
+  "weights": {
+    "original": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "query head": [
+      1,
+      1,
+      0.5,
+      0.5,
+      0,
+      0
+    ],
+    "bge wiki": [
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "qwen": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "all": [
+      1,
+      1,
+      0.5,
+      0.5,
+      1,
+      1
+    ],
+    "wiki boost": [
+      1,
+      1,
+      0.5,
+      0.5,
+      2,
+      2
+    ],
+    "qwen boost": [
+      1,
+      1,
+      0.5,
+      0.5,
+      1,
+      2
+    ],
+    "bm25 boost": [
+      2,
+      1,
+      1,
+      0.5,
+      1,
+      1
+    ]
+  },
+  "seed": 20260605
+}

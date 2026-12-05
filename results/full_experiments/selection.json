@@ -1,0 +1,6 @@
+{
+  "kind": "flat",
+  "nlist": 256,
+  "nprobe": null,
+  "min_recall": 0.9
+}

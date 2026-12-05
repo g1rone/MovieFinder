@@ -1,0 +1,33 @@
+{
+  "dataset": "full",
+  "tuning_split": "dev1",
+  "test_split": "dev2",
+  "seed": 20260605,
+  "documents": 1127688,
+  "chunks": 1165200,
+  "query_count": 135,
+  "bi_model": "BAAI/bge-base-en-v1.5",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "overlap": 64,
+  "max_seq_length": 512,
+  "depth": 100,
+  "bm25_weight": 0.5,
+  "rrf_c": 30,
+  "cross_model": "BAAI/bge-reranker-base",
+  "ce_depth": 10,
+  "ce_weight": 0.25,
+  "ce_rrf_c": 60,
+  "selection": {
+    "kind": "flat",
+    "nlist": 256,
+    "nprobe": null,
+    "min_recall": 0.9
+  },
+  "flat_build_sec": 8.846992100001444,
+  "ivf_build_sec": 147.19734939999944,
+  "prepare_or_load_sec": 1602.4153153999996,
+  "ivf_bytes": 3613292946,
+  "vector_bytes": 3579494528,
+  "flat_ram_delta_mib": 6836.25390625,
+  "ivf_ram_delta_mib": 3469.9453125
+}
