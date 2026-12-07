@@ -1,4 +1,23 @@
+# Existing project dependencies
 numpy
 scikit-learn
 psutil
 pytest
+
+# Install a CUDA-enabled PyTorch build for your GPU first.
+# Keep the already working torch build if installed.
+torch
+
+# Final search engine
+transformers
+peft
+accelerate
+safetensors
+huggingface_hub
+tqdm
+
+# Evaluation and final notebook
+pandas
+ipykernel
+ipython
+ipywidgets
