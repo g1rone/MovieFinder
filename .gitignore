@@ -221,3 +221,91 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MovieFinder: local model assets and generated results
+/.cache/
+/handoff/
+/search_assets/
+/results/
+/experiments_archive/
+
+# Local datasets: keep only small evaluation inputs in Git
+/data/*
+!/data/.gitkeep
+!/data/README.md
+!/data/queries.jsonl
+!/data/qrels.txt
+!/data/movie_test_*.jsonl
+
+# Model weights, vector arrays and local databases
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite-wal
+*.sqlite-shm
+*.bin
+*.parquet
+*.zip
+*.7z
+*.tar.gz
+
+# Local secrets and OS files
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Participant 3: local research notebooks (keep final_search.ipynb)
+/src/experiments.ipynb
+/src/optimization.ipynb
+/src/cross_optimization.ipynb
+/src/depth_optimization.ipynb
+/src/full_experiments.ipynb
+/src/ltr_experiments.ipynb
+/src/ltr_optimization.ipynb
+/src/final_optimization*.ipynb
+/src/ranking_optimization.ipynb
+/src/repair.ipynb
+/src/pca_compression.ipynb
+/src/query_scene_search.ipynb
+/src/qwen4b_lora.ipynb
+/src/search_error_analysis.ipynb
+/src/corpus_optimization*.ipynb
+/src/corpus_v*_experiments.ipynb
+/src/v[0-9]*_*.ipynb
+
+# Participant 3: experiment-only helpers
+/src/cross_utils.py
+/src/cross_utils_v4.py
+/src/dense_epoch_selection.py
+/src/dense_tuning*.py
+/src/embedding_audit*.py
+/src/features_v4.py
+/src/final_pipeline_v*.py
+/src/final_utils*.py
+/src/full_search_utils.py
+/src/movie_data_v4.py
+/src/movie_test_200.py
+/src/neural_tuning.py
+/src/ranking_utils.py
+/src/repair_utils.py
+/requirements-final*.txt
+/FINAL_OPTIMIZATION*.md
+/test_smoke_v4.py
+
+
+# unused experiments
+/src/features.py
+/src/ltr.py
+/src/neural_ltr.py
+
+# intermediate benchmarks
+/data/movie_test_200.jsonl
+/data/movie_test_800.jsonl
